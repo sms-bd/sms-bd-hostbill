@@ -111,9 +111,19 @@ To send a message to a specific client or new number:
 3. Send your custom SMS instantly.
 
 
+## Phone numbers and domain reminders
+
+Client notifications prefer `mobilephone` and use `phonenumber` only when the mobile field is missing or empty. An invalid non-empty mobile number is rejected. Admin notifications use `mobilephone`.
+
+Only Bangladesh mobile numbers beginning with 013 through 019 are accepted. Local `01...`, international `880...`, and `+880...` forms may include spaces, parentheses, or hyphens. The module sends numbers in 13-digit `8801...` format.
+
+Domain expiry SMS uses HostBill's existing mobile reminder in Single mode. Bulk mode does not currently trigger a mobile reminder through this module. No HostBill core changes are required. Verify reminder settings, cron, template activation, contact permissions, gateway acceptance, and handset delivery in your installation before production use.
+
+Run `php -n test_smsnetbd_phone.php` for the offline phone validation test. The test stubs cURL and sends no SMS.
+
 ## ✅ Integration Complete
 
-Your **HostBill** installation is now fully integrated with **sms.bd** for automated and manual SMS notifications!
+After setup, test the enabled notification types in your installation before relying on them.
 
 
 ## 🧾 License
